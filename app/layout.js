@@ -1,9 +1,61 @@
 import "./globals.css";
 import PageTransition from "../components/PageTransition";
 
+export const metadataBase = new URL("https://bm2group.in");
+
 export const metadata = {
-  title: "BM2GROUP",
-  description: "Simple, elegant software by BM2GROUP.",
+  title: {
+    default: "BM2 Group – Think Beyond Business | Building New Ventures",
+    template: "%s | BM2 Group",
+  },
+  description: "BM2 Group is a growing business group building ventures across technology, innovation, gifting and digital platforms. Discover our vision, ventures and what we're building.",
+  keywords: [
+    "BM2 Group",
+    "BM2 Global",
+    "Business Group",
+    "Emerging Business Group",
+    "Innovative Business Ventures",
+    "Technology and Innovation",
+    "Digital Ventures",
+    "Entrepreneurship"
+  ],
+  authors: [{ name: "BM2 Group" }],
+  creator: "BM2 Group",
+  publisher: "BM2 Group",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://bm2group.in",
+    siteName: "BM2 Group",
+    title: "BM2 Group – Think Beyond Business | Building New Ventures",
+    description: "BM2 Group is a growing business group building ventures across technology, innovation, gifting and digital platforms. Discover our vision, ventures and what we're building.",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "BM2 Group – Think Beyond Business",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BM2 Group – Think Beyond Business | Building New Ventures",
+    description: "BM2 Group is a growing business group building ventures across technology, innovation, gifting and digital platforms.",
+    images: ["/og-image.jpg"],
+    creator: "@bm2group",
+  },
   icons: {
     icon: [
       { url: "/favicon.ico" },
@@ -20,8 +72,8 @@ export const viewport = {
   initialScale: 1,
 };
 
-// Runs before paint so there is no flash of the wrong theme (default: light)
-const themeScript = `(function(){try{var t=localStorage.getItem('bm2-theme');if(!t){t='light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();`;
+// Runs before paint so there is no flash of the wrong theme (default: dark)
+const themeScript = `(function(){try{var t=localStorage.getItem('bm2-theme');if(!t){t='dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}})();`;
 
 export default function RootLayout({ children }) {
   return (

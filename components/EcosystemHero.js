@@ -2,10 +2,33 @@
 
 import { useEffect, useRef, useState } from "react";
 
+const VENTURES = [
+  {
+    id: "sipware",
+    name: "BM2 Sipware",
+    tagline: "New Era of Gifting",
+    color: "#0284c7",
+    href: "/ventures/bm2-sipware?from=home",
+  },
+  {
+    id: "levelup",
+    name: "BM2 LevelUp",
+    tagline: "Good things take time.",
+    color: "#f59e0b",
+    href: "/ventures/bm2-levelup?from=home",
+  },
+  {
+    id: "innovation",
+    name: "BM2 Innovation",
+    tagline: "Something new is taking shape.",
+    color: "#22d3ee",
+    href: "/ventures/bm2-innovation?from=home",
+  },
+];
+
 export default function EcosystemHero() {
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [responsiveScale, setResponsiveScale] = useState(1);
-  const [activeVenture, setActiveVenture] = useState(null); // 'sipware' | 'levelup' | 'innovation' | null
+  const [activeVenture, setActiveVenture] = useState(null);
   const heroRef = useRef(null);
 
   useEffect(() => {
@@ -15,24 +38,9 @@ export default function EcosystemHero() {
       setScrollProgress(progress);
     };
 
-    const handleResize = () => {
-      const w = window.innerWidth;
-      if (w < 480) {
-        setResponsiveScale(Math.max(0.45, (w - 24) / 800));
-      } else if (w < 768) {
-        setResponsiveScale(Math.max(0.60, (w - 32) / 800));
-      } else if (w < 900) {
-        setResponsiveScale(Math.min(0.85, (w - 40) / 800));
-      } else {
-        setResponsiveScale(1);
-      }
-    };
-
     handleScroll();
-    handleResize();
 
     window.addEventListener("scroll", handleScroll);
-    window.addEventListener("resize", handleResize);
 
     const lastPath = sessionStorage.getItem("bm2_last_path");
     const currentPath = window.location.pathname;
@@ -48,17 +56,18 @@ export default function EcosystemHero() {
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleResize);
     };
   }, []);
 
+  // Both variants are rendered; globals.css shows/hides them at the 520px
+  // breakpoint, so the correct layout applies at first paint (no JS flash).
   return (
     <section
       ref={heroRef}
       id="home"
-      className="hero-centered"
+      className="hero-centered ecosystem-hero"
       style={{
-        minHeight: "calc(100vh - 65px)",
+        minHeight: "100vh",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -68,11 +77,134 @@ export default function EcosystemHero() {
         padding: "0 20px",
       }}
     >
+      <div className="eco-hero-mobile">
+        <div className="mobile-ecosystem-stack" style={{ width: "100%", maxWidth: "420px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
+          <div className="mobile-logo-section" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
+            <div className="hub-core" style={{
+              width: "100px",
+              height: "100px",
+              borderRadius: "24px",
+              background: "#ffffff",
+              border: "2.5px solid #000000",
+              backdropFilter: "blur(16px)",
+              WebkitBackdropFilter: "blur(16px)",
+              padding: "8px",
+              boxShadow: "0 20px 50px -10px rgba(0, 0, 0, 0.35), 0 0 40px var(--glow1)",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              transform: "none",
+            }}>
+              <img src="/GROUP.jpg" alt="BM2GROUP Logo" className="hub-logo-img" style={{ width: "100%", height: "100%", borderRadius: "16px", objectFit: "cover", boxShadow: "0 8px 24px rgba(0, 0, 0, 0.3)" }} />
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "4px", alignItems: "center" }}>
+              <h1 style={{ fontSize: "clamp(1.8rem, 8vw, 2.4rem)", fontWeight: "800", fontFamily: "Outfit", letterSpacing: "-0.02em", margin: 0, color: "var(--text)" }}>
+                BM2 Group
+              </h1>
+              <p style={{ fontSize: "clamp(1rem, 4vw, 1.15rem)", fontWeight: "400", margin: 0, color: "var(--cyan)", fontFamily: "Outfit", letterSpacing: "-0.01em" }}>
+                Think Beyond Business
+              </p>
+            </div>
+          </div>
+
+          <div className="mobile-ventures-section" style={{ width: "100%", display: "flex", flexDirection: "column", gap: "16px" }}>
+            <h2 style={{ fontSize: "0.7rem", fontWeight: "800", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--muted)", margin: "0 0 8px 4px", fontFamily: "Outfit" }}>
+              OUR VENTURE ECOSYSTEM
+            </h2>
+            <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              {VENTURES.map((venture, index) => (
+                <a
+                  key={venture.id}
+                  href={venture.href}
+                  className="mobile-venture-card"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "16px",
+                    padding: "20px 20px",
+                    borderRadius: "20px",
+                    background: "var(--card)",
+                    border: `2px solid ${venture.color}40`,
+                    backdropFilter: "blur(16px)",
+                    WebkitBackdropFilter: "blur(16px)",
+                    boxShadow: `0 8px 30px rgba(0, 0, 0, 0.12), 0 0 20px ${venture.color}33`,
+                    textDecoration: "none",
+                    color: "inherit",
+                    transition: "transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease",
+                    position: "relative",
+                    overflow: "hidden",
+                  }}
+                  onMouseEnter={() => setActiveVenture(venture.id)}
+                  onMouseLeave={() => setActiveVenture(null)}
+                >
+                  <div style={{ display: "flex", flexDirection: "column", gap: "6px", flex: 1, textAlign: "left", minWidth: 0 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                      <span
+                        className="venture-dot"
+                        style={{
+                          width: "10px",
+                          height: "10px",
+                          borderRadius: "50%",
+                          background: venture.color,
+                          boxShadow: `0 0 10px ${venture.color}`,
+                          flexShrink: 0,
+                          transition: "transform 0.3s ease, box-shadow 0.3s ease",
+                          transform: activeVenture === venture.id ? "scale(1.4)" : "scale(1)",
+                        }}
+                      />
+                      <h3 style={{ fontSize: "1.05rem", fontWeight: "800", color: "var(--text)", margin: 0, letterSpacing: "0.02em", fontFamily: "Outfit" }}>
+                        {venture.name}
+                      </h3>
+                    </div>
+                    <p style={{ fontSize: "0.9rem", lineHeight: "1.4", color: "var(--muted)", margin: 0, fontWeight: "500" }}>
+                      {venture.tagline}
+                    </p>
+                  </div>
+                  <svg
+                    className="mobile-arrow"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke={venture.color}
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{
+                      flexShrink: 0,
+                      transition: "transform 0.3s ease, stroke 0.3s ease",
+                      transform: activeVenture === venture.id ? "translateX(4px)" : "translateX(0)",
+                    }}
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                  <div
+                    className="mobile-card-glow"
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      borderRadius: "20px",
+                      background: `radial-gradient(circle at 50% 50%, ${venture.color}22 0%, transparent 70%)`,
+                      opacity: activeVenture === venture.id ? 1 : 0,
+                      transition: "opacity 0.3s ease",
+                      pointerEvents: "none",
+                    }}
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="eco-hero-desktop">
       <div
         className="ecosystem-hub"
         style={{
           opacity: 1 - scrollProgress * 1.2,
-          transform: `scale(${responsiveScale * (1 - scrollProgress * 0.15)}) translateY(${scrollProgress * -50}px)`,
+          transform: `scale(${1 - scrollProgress * 0.15}) translateY(${scrollProgress * -50}px)`,
           transformOrigin: "center center",
           width: "800px",
           height: "600px",
@@ -161,6 +293,7 @@ export default function EcosystemHero() {
           <span className="venture-dot dot-innovation" />
           <h3>BM2 Innovation</h3>
         </a>
+      </div>
       </div>
     </section>
   );

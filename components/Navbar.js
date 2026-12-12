@@ -18,23 +18,14 @@ function Icon({ name, size = 20 }) {
   );
 }
 
-function useTheme() {
-  const [theme, setTheme] = useState("light");
-  useEffect(() => {
-    setTheme(document.documentElement.getAttribute("data-theme") || "light");
-  }, []);
-  const toggle = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("bm2-theme", next); } catch (e) {}
-  };
-  return [theme, toggle];
+function toggleTheme() {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("bm2-theme", next); } catch (e) {}
 }
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [theme, toggleTheme] = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -104,7 +95,8 @@ export default function Navbar() {
           aria-label="Toggle theme"
           title="Toggle theme"
         >
-          <Icon name={theme === "dark" ? "sun" : "moon"} size={20} />
+          <span className="theme-icon theme-icon-sun" aria-hidden="true"><Icon name="sun" size={20} /></span>
+          <span className="theme-icon theme-icon-moon" aria-hidden="true"><Icon name="moon" size={20} /></span>
         </button>
         <div className="nav-mobile-actions">
           <button

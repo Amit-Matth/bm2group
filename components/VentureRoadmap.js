@@ -7,25 +7,21 @@ const VENTURES = [
     id: "bm2-sipware",
     num: "01",
     name: "BM2 Sipware",
-    status: "Coming Soon",
-    category: "UPCOMING VENTURE",
-    description: "Something new is taking shape. Full details will be revealed at launch.",
-    highlights: ["Coming Soon", "In Development", "Private Preview"],
+    description: "Something new is taking shape. Details will be revealed at launch.",
+    highlights: ["Coming Soon", "Stay Tuned", "Gifts"],
     href: "/ventures/bm2-sipware",
     color: "#0284c7",
     logoImg: "/SIPWARE.png",
     align: "left",
     btn1: "View Venture →",
-    btn2: "Join Waitlist",
+    btn2: "Get Notified",
   },
   {
     id: "bm2-levelup",
     num: "02",
     name: "BM2 LevelUp",
-    status: "Upcoming Launch",
-    category: "UPCOMING PLATFORM",
-    description: "A platform for learning, practical resources, and courses to help you grow.",
-    highlights: ["In Development", "Early Access Soon", "For Creators"],
+    description: "Good things take time. The full story awaits at launch.",
+    highlights: ["Coming Soon", "Stay Tuned", "Courses"],
     href: "/ventures/bm2-levelup",
     color: "#f59e0b",
     logoImg: "/LevelUp.jpg",
@@ -37,16 +33,14 @@ const VENTURES = [
     id: "bm2-innovation",
     num: "03",
     name: "BM2 Innovation",
-    status: "Upcoming Launch",
-    category: "PROJECT STUDIO",
-    description: "An in-house studio exploring new ideas, tools, and digital products.",
-    highlights: ["In-House", "Experimental", "New Projects"],
+    description: "The wait has a reason. A new chapter is taking shape.",
+    highlights: ["Coming Soon", "Stay Tuned", "SaaS"],
     href: "/ventures/bm2-innovation",
     color: "#22d3ee",
     logoImg: "/INNOVATION.png",
     align: "left",
     btn1: "View Venture →",
-    btn2: "Explore Lab",
+    btn2: "Get Notified",
   },
 ];
 
@@ -64,11 +58,11 @@ export default function VentureRoadmap() {
 
     setSubmittingWaitlist(true);
 
-    try {
-      await fetch("/api/waitlist", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      try {
+        await fetch("/api/waitlist", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
           email: waitlistEmail,
           ventureId: modalVenture.id,
           ventureName: modalVenture.name,
@@ -286,8 +280,8 @@ export default function VentureRoadmap() {
                     <div
                       className="roadmap-card-logo-block"
                       style={{
-                        width: "115px",
-                        height: "115px",
+                        width: "200px",
+                        height: "160px",
                         borderRadius: "22px",
                         overflow: "hidden",
                         border: `2.5px solid color-mix(in srgb, ${v.color} 50%, var(--border))`,
@@ -302,7 +296,7 @@ export default function VentureRoadmap() {
                         style={{
                           width: "100%",
                           height: "100%",
-                          objectFit: "cover",
+                          objectFit: "contain",
                           display: "block",
                         }}
                       />
@@ -316,15 +310,7 @@ export default function VentureRoadmap() {
                         <h4 style={{ fontSize: "1.55rem", fontWeight: "800", color: "var(--text)", margin: 0, fontFamily: "Outfit", letterSpacing: "-0.01em" }}>
                           {v.name}
                         </h4>
-                        <span style={{ fontSize: "0.76rem", fontWeight: "700", color: "#10b981", display: "inline-flex", alignItems: "center", gap: "6px", padding: "3px 10px", borderRadius: "999px", background: "color-mix(in srgb, #10b981 12%, var(--card))", border: "1px solid color-mix(in srgb, #10b981 30%, transparent)" }}>
-                          <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#10b981", boxShadow: "0 0 8px #10b981" }} />
-                          {v.status}
-                        </span>
                       </div>
-
-                      <span style={{ fontSize: "0.8rem", fontWeight: "700", color: v.color, textTransform: "uppercase", letterSpacing: "0.05em" }}>
-                        {v.category}
-                      </span>
 
                       {/* Natural Description */}
                       <p style={{ fontSize: "0.93rem", lineHeight: "1.5", color: "var(--muted)", margin: 0 }}>
@@ -451,10 +437,9 @@ export default function VentureRoadmap() {
 
       </div>
 
-      {/* Sleek Ultra-Cool Waitlist / Early Access Modal */}
+      {/* Get Notified Modal */}
       {modalVenture && (
         <div
-          onClick={() => setModalVenture(null)}
           style={{
             position: "fixed",
             inset: 0,
@@ -531,8 +516,8 @@ export default function VentureRoadmap() {
               style={{
                 position: "relative",
                 zIndex: 2,
-                width: "115px",
-                height: "115px",
+                width: "200px",
+                height: "160px",
                 borderRadius: "26px",
                 background: "#000",
                 border: `2.5px solid ${modalVenture.color}`,
@@ -544,31 +529,8 @@ export default function VentureRoadmap() {
               <img
                 src={modalVenture.logoImg}
                 alt={modalVenture.name}
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
               />
-            </div>
-
-            {/* Early Access Badge Pill */}
-            <div style={{ position: "relative", zIndex: 2, marginBottom: "12px" }}>
-              <span
-                style={{
-                  fontSize: "0.76rem",
-                  fontWeight: "800",
-                  letterSpacing: "0.08em",
-                  color: modalVenture.color,
-                  textTransform: "uppercase",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "6px",
-                  padding: "5px 14px",
-                  borderRadius: "999px",
-                  background: `color-mix(in srgb, ${modalVenture.color} 14%, var(--card))`,
-                  border: `1px solid color-mix(in srgb, ${modalVenture.color} 35%, transparent)`,
-                }}
-              >
-                <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: modalVenture.color, boxShadow: `0 0 8px ${modalVenture.color}` }} />
-                Early Access Waitlist
-              </span>
             </div>
 
             {/* Title */}
@@ -584,11 +546,11 @@ export default function VentureRoadmap() {
                 letterSpacing: "-0.01em",
               }}
             >
-              Join {modalVenture.name}
+              Get Notified
             </h3>
 
             <p style={{ position: "relative", zIndex: 2, fontSize: "0.93rem", color: "var(--muted)", margin: "0 0 24px 0", lineHeight: "1.6" }}>
-              Be among the first to get exclusive early access, private preview invites, and launch updates.
+              Enter your email and we&apos;ll notify you about {modalVenture.name}.
             </p>
 
             {waitlistSubmitted ? (
@@ -664,7 +626,7 @@ export default function VentureRoadmap() {
                     gap: "8px",
                   }}
                 >
-                  {submittingWaitlist ? "Submitting..." : "Get Early Access →"}
+                  {submittingWaitlist ? "Submitting..." : "Get Notified"}
                 </button>
               </form>
             )}
@@ -672,78 +634,6 @@ export default function VentureRoadmap() {
         </div>
       )}
 
-      <style jsx global>{`
-        @keyframes spin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-        @media (max-width: 768px) {
-          .roadmap-s-curve-bg {
-            display: none !important;
-          }
-          .roadmap-steps::before {
-            content: "";
-            position: absolute;
-            top: 28px;
-            bottom: 150px;
-            left: 50%;
-            width: 3px;
-            transform: translateX(-50%);
-            border-radius: 3px;
-            background: linear-gradient(to bottom, #0284c7, #f59e0b 50%, #22d3ee);
-            box-shadow: 0 0 12px rgba(2, 132, 199, 0.65);
-            opacity: 0.8;
-            pointer-events: none;
-          }
-          .roadmap-step-row {
-            flex-direction: column !important;
-            align-items: center !important;
-            gap: 12px !important;
-            width: 100% !important;
-          }
-          .roadmap-connector-bar {
-            display: block !important;
-            flex: 0 0 24px !important;
-            width: 4px !important;
-            height: 24px !important;
-            background: linear-gradient(to bottom, var(--cyan), color-mix(in srgb, var(--cyan) 40%, transparent)) !important;
-          }
-          .roadmap-connector-bar > div {
-            display: none !important;
-          }
-          .roadmap-step-row > div:last-child {
-            width: 100% !important;
-            flex: none !important;
-            padding: 20px !important;
-            border-radius: 20px !important;
-          }
-          .roadmap-card-inner {
-            flex-direction: column !important;
-            align-items: flex-start !important;
-            gap: 16px !important;
-          }
-          .roadmap-card-logo-block {
-            width: 90px !important;
-            height: 90px !important;
-            flex-shrink: 0 !important;
-          }
-          .roadmap-step-row h4 {
-            font-size: clamp(1.2rem, 5vw, 1.45rem) !important;
-            overflow-wrap: anywhere;
-          }
-          .roadmap-card-actions {
-            width: 100% !important;
-            flex-direction: row !important;
-            gap: 10px !important;
-          }
-          .roadmap-card-actions a,
-          .roadmap-card-actions button {
-            flex: 1 !important;
-            padding: 10px 14px !important;
-            font-size: 0.82rem !important;
-          }
-        }
-      `}</style>
     </div>
   );
 }

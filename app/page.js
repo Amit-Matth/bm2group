@@ -66,8 +66,12 @@ export default function Home() {
         {/* BM2 GROUP SECTION ON HOME */}
         <section id="about" className="section" style={{ padding: "280px 24px 140px", maxWidth: "860px", margin: "0 auto" }}>
           <Reveal>
-            <h2 style={{ fontSize: "2.8rem", fontWeight: "800", marginBottom: "28px", fontFamily: "Outfit", letterSpacing: "-0.02em" }}>
+            <h2 className="home-about-heading" style={{ fontSize: "2.8rem", fontWeight: "800", marginBottom: "28px", fontFamily: "Outfit", letterSpacing: "-0.02em" }}>
               BM2 Group <span style={{ color: "var(--cyan)", fontWeight: "400" }}>- Think Beyond Business</span>
+            </h2>
+
+            <h2 className="home-about-subheading" style={{ fontSize: "2rem", fontWeight: "800", marginBottom: "16px", fontFamily: "Outfit", letterSpacing: "-0.02em" }}>
+              The Vision Behind Us
             </h2>
 
             <p style={{ fontSize: "1.15rem", lineHeight: "1.8", marginBottom: "24px" }}>
@@ -79,8 +83,13 @@ export default function Home() {
             </p>
 
             <div>
-              <a href="/ventures" style={{ fontSize: "1.1rem", fontWeight: "700", color: "var(--cyan)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                Explore Our Ventures →
+              <a href="/ventures" className="home-about-explore explore-link-desktop" style={{ fontSize: "1.1rem", fontWeight: "700", color: "var(--cyan)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <span>Explore Our Ventures</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="/journey" className="home-about-explore explore-link-mobile" style={{ fontSize: "1.1rem", fontWeight: "700", color: "var(--cyan)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <span>Explore Our Story</span>
+                <span aria-hidden="true">→</span>
               </a>
             </div>
           </Reveal>

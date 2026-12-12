@@ -143,10 +143,10 @@ export default function FounderPage() {
 
           {/* BOOK A CALL / CONNECT CARD */}
           <div style={{ background: "var(--card)", border: "1.5px solid var(--border)", borderRadius: "20px", padding: "36px", boxShadow: "0 10px 30px rgba(0,0,0,0.06)" }}>
-            <div style={{ width: "44px", height: "44px", borderRadius: "12px", background: "color-mix(in srgb, var(--cyan) 15%, transparent)", color: "var(--cyan)", display: "grid", placeItems: "center", marginBottom: "20px" }}>
-              <Icon name="calendar" size={22} />
-            </div>
-            <h3 style={{ fontSize: "1.4rem", fontWeight: "800", fontFamily: "Outfit", marginBottom: "24px" }}>Connect & Book a Meeting</h3>
+            <h3 style={{ fontSize: "1.4rem", fontWeight: "800", fontFamily: "Outfit", marginBottom: "24px", display: "flex", alignItems: "center", gap: "10px" }}>
+              <Icon name="calendar" size={22} style={{ color: "var(--cyan)" }} />
+              Let's Connect
+            </h3>
 
             {submitted ? (
               <div style={{ background: "color-mix(in srgb, #10b981 15%, transparent)", border: "1px solid #10b981", padding: "20px", borderRadius: "12px", color: "#10b981", fontWeight: "600", textAlign: "center", marginTop: "24px" }}>
@@ -184,7 +184,7 @@ export default function FounderPage() {
 
                 {/* STYLISH CUSTOM ANIMATED DROPDOWN FOR CONNECTION METHOD */}
                 <div style={{ position: "relative" }} ref={dropdownRef}>
-                  <label style={{ display: "block", fontSize: "0.85rem", fontWeight: "700", marginBottom: "6px", color: "var(--muted)" }}>Connection Method</label>
+                  <label style={{ display: "block", fontSize: "0.85rem", fontWeight: "700", marginBottom: "6px", color: "var(--muted)" }}>Method</label>
                   <div
                     onClick={() => setDropdownOpen(!dropdownOpen)}
                     style={{
@@ -303,7 +303,6 @@ export default function FounderPage() {
                   className="btn primary"
                   style={{ width: "100%", padding: "14px", borderRadius: "12px", fontWeight: "800", cursor: "pointer", border: "none", display: "inline-flex", justifyContent: "center", alignItems: "center", gap: "8px", marginTop: "4px" }}
                 >
-                  <Icon name="calendar" size={18} />
                   <span>{submitting ? "Submitting..." : "Submit"}</span>
                 </button>
               </form>

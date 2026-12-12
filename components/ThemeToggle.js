@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 
 const ICONS = {
   sun: (<><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>),
@@ -15,23 +14,13 @@ function Icon({ name, size = 22 }) {
   );
 }
 
-function useTheme() {
-  const [theme, setTheme] = useState("light");
-  useEffect(() => {
-    setTheme(document.documentElement.getAttribute("data-theme") || "light");
-  }, []);
-  const toggle = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("bm2-theme", next); } catch (e) {}
-  };
-  return [theme, toggle];
+function toggleTheme() {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("bm2-theme", next); } catch (e) {}
 }
 
 export default function ThemeToggle() {
-  const [theme, toggleTheme] = useTheme();
-
   return (
     <button
       className="floating-theme-btn"
@@ -58,7 +47,8 @@ export default function ThemeToggle() {
         transition: "transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease",
       }}
     >
-      <Icon name={theme === "dark" ? "sun" : "moon"} size={22} />
+      <span className="theme-icon theme-icon-sun" aria-hidden="true"><Icon name="sun" size={22} /></span>
+      <span className="theme-icon theme-icon-moon" aria-hidden="true"><Icon name="moon" size={22} /></span>
     </button>
   );
 }

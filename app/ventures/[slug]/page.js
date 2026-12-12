@@ -214,36 +214,11 @@ export default function VentureDetailPage() {
       <main className="venture-detail-main" style={{ padding: "140px 16px 100px", maxWidth: "860px", margin: "0 auto", width: "100%", boxSizing: "border-box" }}>
         <div className="venture-detail-card" style={{ background: "var(--card)", border: "1.5px solid var(--border)", borderRadius: "24px", padding: "48px 20px 40px", boxShadow: "0 20px 50px rgba(0,0,0,0.08)", textAlign: "center", position: "relative", width: "100%", boxSizing: "border-box", overflow: "hidden" }}>
 
-          <a
-            href={backHref}
-            className="venture-back-link"
-            style={{
-              position: "absolute",
-              top: "24px",
-              left: "24px",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              background: "color-mix(in srgb, var(--cyan) 10%, transparent)",
-              border: "1px solid color-mix(in srgb, var(--cyan) 30%, transparent)",
-              padding: "8px 16px",
-              borderRadius: "12px",
-              color: "var(--cyan)",
-              fontSize: "0.85rem",
-              fontWeight: "700",
-              textDecoration: "none",
-              boxShadow: "0 0 15px color-mix(in srgb, var(--cyan) 15%, transparent)",
-              transition: "all 0.2s ease",
-            }}
-          >
-            <Icon name="back" size={16} /> {backLabel}
-          </a>
-
           <div
             className="venture-detail-logo"
             style={{
-              width: "130px",
-              height: "130px",
+              width: "225px",
+              height: "180px",
               borderRadius: "32px",
               background: "#000",
               border: `2.5px solid ${venture.color || "var(--cyan)"}`,
@@ -262,7 +237,7 @@ export default function VentureDetailPage() {
               style={{
                 width: "100%",
                 height: "100%",
-                objectFit: "cover",
+                objectFit: "contain",
                 display: "block",
                 imageRendering: "-webkit-optimize-contrast",
               }}
@@ -288,22 +263,25 @@ export default function VentureDetailPage() {
               <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "20px" }}>
                 <span style={{ display: "flex", alignItems: "center", justifyContent: "center", color: "var(--cyan)" }}><Icon name="rocket" size={24} /></span>
                 <h3 style={{ fontSize: "1.4rem", fontWeight: "900", fontFamily: "Outfit", color: "var(--text)", margin: 0 }}>
-                  Launch Update
+                  A Month Late, But Finally Here!
                 </h3>
               </div>
-              <p style={{ fontSize: "0.98rem", lineHeight: "1.75", color: "var(--muted)", marginBottom: "16px" }}>
-                We planned to launch on November 16, but things are taking a little longer than expected.
+              <p style={{ fontSize: "0.98rem", lineHeight: "1.75", color: "var(--muted)", marginBottom: "28px" }}>
+                Our planned November 16 launch took a little longer than expected, but we&apos;re finally here!
               </p>
+              <h3 style={{ fontSize: "1.4rem", fontWeight: "900", fontFamily: "Outfit", color: "var(--text)", margin: "0 0 16px" }}>
+                BM2 Sipware Is Officially Launched!
+              </h3>
               <p style={{ fontSize: "0.98rem", lineHeight: "1.75", color: "var(--muted)", marginBottom: "16px" }}>
-                We&apos;re working on the final bits and need a little more time before we&apos;re ready to open.
+                Today, December 16, 2026, marks the launch of BM2 Sipware – New Era of Gifting!
               </p>
               <p style={{ fontSize: "0.98rem", lineHeight: "1.75", color: "var(--muted)", marginBottom: "24px" }}>
-                Thank you for your patience. We&apos;re looking forward to launching soon. ❤️
+                Because every event deserves something special. BM2 Sipware brings vibrant, durable, print-on-demand designs to everyday products, making them personal, expressive, and perfect for gifting.
               </p>
               <div style={{ borderTop: "1px solid color-mix(in srgb, var(--cyan) 20%, var(--border))", paddingTop: "16px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
-                <span style={{ fontSize: "0.95rem", fontWeight: "800", color: "var(--cyan)", fontFamily: "Outfit", display: "flex", alignItems: "center", gap: "6px" }}>
-                  BM2 Sipware — A New Era of Gifting. <Icon name="heart" size={16} style={{ color: "#ef4444", fill: "#ef4444" }} />
-                </span>
+                <a href="https://sipware.bm2group.in/" target="_blank" rel="noopener noreferrer" style={{ fontSize: "0.95rem", fontWeight: "800", color: "var(--cyan)", fontFamily: "Outfit", display: "flex", alignItems: "center", gap: "6px", textDecoration: "none" }}>
+                  Visit here
+                </a>
               </div>
             </div>
           ) : venture.targetDate ? (
