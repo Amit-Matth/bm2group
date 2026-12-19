@@ -48,9 +48,9 @@ const JOURNEY_ENTRIES = [
   },
   {
     id: "entry-4",
-    date: "December 16, 2026",
+    date: "December 19, 2026",
     title: "Launch of BM2 Sipware",
-    subtitle: "One month late, but finally, we're here. Today marks the launch of BM2 Sipware – New Era of Gifting!",
+    subtitle: "Finally, we're here. Today marks the launch of BM2 Sipware – New Era of Gifting!",
     description: "Because every event deserves something special. BM2 Sipware delivers vibrant, durable, print-on-demand artwork that is personal, expressive, and built to turn everyday items into special moments."
   }
 ];

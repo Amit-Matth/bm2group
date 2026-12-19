@@ -10,7 +10,7 @@ const VENTURES_DATA = {
   "bm2-sipware": {
     name: "BM2 Sipware",
     logoImg: "/SIPWARE.png",
-    targetDate: "2026-11-16T09:00:00+05:30",
+    targetDate: "2026-12-19T09:00:00+05:30",
     color: "#0284c7",
   },
   "bm2-levelup": {
@@ -273,7 +273,7 @@ export default function VentureDetailPage() {
                 BM2 Sipware Is Officially Launched!
               </h3>
               <p style={{ fontSize: "0.98rem", lineHeight: "1.75", color: "var(--muted)", marginBottom: "16px" }}>
-                Today, December 16, 2026, marks the launch of BM2 Sipware – New Era of Gifting!
+                Today, December 19, 2026, marks the launch of BM2 Sipware – New Era of Gifting!
               </p>
               <p style={{ fontSize: "0.98rem", lineHeight: "1.75", color: "var(--muted)", marginBottom: "24px" }}>
                 Because every event deserves something special. BM2 Sipware brings vibrant, durable, print-on-demand designs to everyday products, making them personal, expressive, and perfect for gifting.
@@ -289,7 +289,7 @@ export default function VentureDetailPage() {
               <div className="venture-countdown-heading">
                 <p className="venture-countdown-kicker">Launch countdown</p>
                 <p className="venture-countdown-date">
-                  <time dateTime={venture.targetDate}>November 16, 2026</time>
+                  <time dateTime={venture.targetDate}>December 19, 2026</time>
                   <span aria-hidden="true"> · </span>
                   <time dateTime={venture.targetDate}>9:00 AM</time>
                 </p>
